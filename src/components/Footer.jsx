@@ -13,7 +13,7 @@ const footerLinks = [
   {
     title: 'Distributor Kami',
     links: [
-      { name: 'Toko Tani Mas, Lembang, Bandung Barat', url: 'https://berkala.hiwidigi.com/' },
+      { name: 'Toko Tani Mas, Lembang, Bandung Barat', url: 'https://maps.app.goo.gl/sLTgiUh1q5My82Uu8' },
       { name: 'Toko Sinar Mulya, Padalarang, Bandung Barat', url: '#' },
       { name: 'Toko Tani Subur, Astana Anyar, Bandung', url: 'https://www.abdinationindonesia.com/' },
       { name: 'Toko Merdeka Tani, Garut', url: 'https://www.instagram.com/laboranmengabdi.id/' },

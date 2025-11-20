@@ -3,6 +3,7 @@ import React from 'react';
 import HomeBg from '../assets/homepg.jpeg'; 
 import PerksCarousel from '../components/PerksCarousel';
 import Footer from '../components/Footer';
+import ChatWindow from '../components/ChatWindow';
 
 function HomePage() {
   return (
@@ -53,6 +54,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <ChatWindow/>
       
       <PerksCarousel />
       <Footer />

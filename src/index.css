@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+/* Hilangin scrollbar tapi tetap bisa scroll */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE dan Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}

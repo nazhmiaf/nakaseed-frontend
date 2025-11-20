@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import Footer from "../components/Footer";
+import ChatWindow from '../components/ChatWindow';
 
 // Import gambar produk
 import hibrida from '../assets/images/tomat.jpg'; 
@@ -138,7 +139,7 @@ export default function Produk() {
           ))}
         </motion.div>
       </section>
-
+          <ChatWindow/>
       <Footer />
     </>
   );

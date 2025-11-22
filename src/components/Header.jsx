@@ -5,7 +5,6 @@ import { HashLink as Link } from 'react-router-hash-link';
 const navLinks = [
   { name: 'Tentang Kami', href: '/tentang' },
   { name: 'Produk', href: '/produk' },
-  { name: 'Blog', href: '/#blog-section' },
   {
     name: 'Kemitraan', href: 'https://wa.me/6282119931207',
     dropdownItems: [

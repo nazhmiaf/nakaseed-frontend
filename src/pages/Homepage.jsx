@@ -38,17 +38,17 @@ function HomePage() {
         <h2 className="text-3xl font-bold text-center mb-8">Mengapa Memilih Kami?</h2>
         <div className="grid md:grid-cols-3 gap-8">
           {/* Item 1 */}
-          <div className="bg-white p-6 rounded-lg shadow-md text-center">
+          <div className="bg-white border-gray-500 border p-6 rounded-lg shadow-xl text-center">
             <h3 className="text-xl font-semibold mb-2">Kualitas Terbaik</h3>
             <p>Kami hanya menyediakan produk dengan standar kualitas tertinggi.</p>
           </div>
           {/* Item 2 */}
-          <div className="bg-white p-6 rounded-lg shadow-md text-center">
+          <div className="bg-white border-gray-500 border p-6 rounded-lg shadow-xl text-center">
             <h3 className="text-xl font-semibold mb-2">Harga Kompetitif</h3>
             <p>Dapatkan penawaran harga terbaik untuk proyek skala besar maupun kecil.</p>
           </div>
           {/* Item 3 */}
-          <div className="bg-white p-6 rounded-lg shadow-md text-center">
+          <div className="bg-white border-gray-500 border p-6 rounded-lg shadow-xl text-center">
             <h3 className="text-xl font-semibold mb-2">Layanan Distributor</h3>
             <p>Bergabunglah dengan jaringan distributor kami di seluruh Indonesia.</p>
           </div>

@@ -14,11 +14,11 @@ const footerLinks = [
     title: 'Distributor Kami',
     links: [
       { name: 'Toko Tani Mas, Lembang, Bandung Barat', url: 'https://maps.app.goo.gl/sLTgiUh1q5My82Uu8' },
-      { name: 'Toko Sinar Mulya, Padalarang, Bandung Barat', url: '#' },
-      { name: 'Toko Tani Subur, Astana Anyar, Bandung', url: 'https://www.abdinationindonesia.com/' },
-      { name: 'Toko Merdeka Tani, Garut', url: 'https://www.instagram.com/laboranmengabdi.id/' },
-      { name: 'Toko Cahaya Tani, Sukabumi', url: 'https://www.instagram.com/futureyouthscholarship/' },
-      { name: 'Toko Barokah Tani, Cianjur', url: 'https://www.instagram.com/futureyouthscholarship/' },
+      { name: 'Toko Sinar Mulya, Padalarang, Bandung Barat', url: '/' },
+      { name: 'Toko Tani Subur, Astana Anyar, Bandung', url: 'https://maps.app.goo.gl/K5BYfP8Kufwivaws9' },
+      { name: 'Toko Merdeka Tani, Garut', url: 'https://maps.app.goo.gl/zkT1VKiVh5pFFA3A8' },
+      { name: 'Toko Cahaya Tani, Sukabumi', url: '/' },
+      { name: 'Toko Barokah Tani, Cianjur', url: '/' },
       
     ],
   },

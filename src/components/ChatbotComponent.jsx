@@ -4,6 +4,9 @@ import {
   Close as CloseIcon,
   Send as SendIcon,
 } from "@mui/icons-material";
+import axios from "axios";
+
+const apiUrl = import.meta.env.VITE_API_CHATBOT_URL;
 
 const ChatbotComponent = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -11,95 +14,134 @@ const ChatbotComponent = () => {
     { from: "bot", text: "Halo! 👋 Aku siap bantu kamu hari ini." },
   ]);
   const [input, setInput] = useState("");
+  const [isTyping, setIsTyping] = useState(false);
   const chatEndRef = useRef(null);
 
-  const handleSend = () => {
-    if (!input.trim()) return;
-    const userMessage = { from: "user", text: input };
-    setMessages((prev) => [...prev, userMessage]);
-    setInput("");
-
-    setTimeout(() => {
+  // Delay typing per character (typewriter effect)
+  const typeBotMessage = async (fullText) => {
+    let currentText = "";
+    for (let i = 0; i < fullText.length; i++) {
+      currentText += fullText[i];
+      await new Promise((res) => setTimeout(res, 25)); // speed typing (lower = faster)
       setMessages((prev) => [
-        ...prev,
-        { from: "bot", text: "Oke noted! 👍 Ada yang lain?" },
+        ...prev.slice(0, -1),
+        { from: "bot", text: currentText },
       ]);
-    }, 700);
+    }
   };
 
-  // Auto-scroll ke bawah setiap ada pesan baru
+  const handleSend = async () => {
+    if (!input.trim()) return;
+
+    const userMessage = { from: "user", text: input };
+    setMessages((prev) => [...prev, userMessage]);
+    const message = input;
+    setInput("");
+
+    // BOT LOADING STATE
+    setIsTyping(true);
+    setMessages((prev) => [...prev, { from: "bot", text: "" }]);
+
+    try {
+      const res = await axios.post(`${apiUrl}/chat`, { message });
+
+      await new Promise((res) => setTimeout(res, 500)); // jeda sebelum AI membalas
+      setIsTyping(false);
+
+      await typeBotMessage(res.data.text);
+    } catch (error) {
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev.slice(0, -1),
+        {
+          from: "bot",
+          text: "⚠️ Server error. Coba lagi ya.",
+        },
+      ]);
+    }
+  };
+
+  // Auto scroll
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages]);
+  }, [messages, isTyping]);
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
       {/* Floating Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-lg 
-          transition-all duration-300 transform hover:scale-110 active:scale-95`}
+        className="bg-green-600 hover:bg-green-700 text-white p-4 rounded-full shadow-xl transition-all duration-300 hover:scale-110 backdrop-blur-md"
       >
         {isOpen ? <CloseIcon /> : <ChatIcon />}
       </button>
 
-      {/* Chat Popup */}
+      {/* Popup Container */}
       <div
-        className={`absolute bottom-16 right-0 w-80 sm:w-96 transition-all duration-300 ease-in-out 
-        transform origin-bottom-right ${
+        className={`absolute bottom-16 right-0 w-80 sm:w-96 transition-all duration-300 origin-bottom-right ${
           isOpen
-            ? "scale-100 opacity-100 translate-y-0"
-            : "scale-90 opacity-0 translate-y-5 pointer-events-none"
+            ? "opacity-100 scale-100 translate-y-0"
+            : "opacity-0 scale-50 translate-y-10 pointer-events-none"
         }`}
       >
         <div className="bg-white rounded-2xl shadow-2xl border border-gray-200 overflow-hidden">
           {/* Header */}
-          <div className="bg-green-600 text-white p-4 flex justify-between items-center">
-            <h3 className="font-semibold">Chat Bantuan</h3>
-            <button
+          <div className="bg-gradient-to-r from-green-600 to-green-500 text-white p-4 flex justify-between items-center shadow-md">
+            <h3 className="font-semibold tracking-wide">Chat Assistant 🤖</h3>
+            <CloseIcon
               onClick={() => setIsOpen(false)}
-              className="hover:text-gray-200 transition"
-            >
-              <CloseIcon fontSize="small" />
-            </button>
+              className="cursor-pointer hover:text-gray-300 transition"
+            />
           </div>
 
-          {/* Chat area */}
-          <div className="flex flex-col h-96 bg-gradient-to-b from-white to-gray-50 p-3 overflow-y-auto hide-scrollbar">
-            {messages.map((msg, i) => (
+          {/* Chat Area */}
+          <div className="flex flex-col h-96 bg-gray-50 p-4 overflow-y-auto space-y-2">
+            {messages.map((msg, index) => (
               <div
-                key={i}
-                className={`flex mb-2 transition-all duration-300 ${
+                key={index}
+                className={`flex ${
                   msg.from === "user" ? "justify-end" : "justify-start"
                 }`}
               >
                 <div
-                  className={`px-3 py-2 rounded-2xl max-w-[75%] shadow-sm ${
+                  className={`px-4 py-2 rounded-2xl max-w-[75%] shadow-md transition-all duration-300 ${
                     msg.from === "user"
-                      ? "bg-green-600 text-white rounded-br-none animate-slideInRight"
-                      : "bg-gray-100 border border-gray-200 text-gray-800 rounded-bl-none animate-slideInLeft"
+                      ? "bg-green-600 text-white rounded-br-none"
+                      : "bg-white border rounded-bl-none"
                   }`}
                 >
                   {msg.text}
                 </div>
               </div>
             ))}
+
+            {/* Typing bubble */}
+            {isTyping && (
+              <div className="flex justify-start">
+                <div className="bg-gray-200 px-4 py-2 rounded-2xl rounded-bl-none flex gap-2 shadow">
+                  <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce" />
+                  <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-150" />
+                  <span className="w-2 h-2 bg-gray-500 rounded-full animate-bounce delay-300" />
+                </div>
+              </div>
+            )}
+
             <div ref={chatEndRef} />
           </div>
 
-          {/* Input area */}
-          <div className="flex items-center border-t border-gray-200 bg-white p-3">
+          {/* Input */}
+          <div className="flex items-center border-t p-3 bg-white gap-2">
             <input
               type="text"
-              className="flex-1 border border-gray-300 rounded-full px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-green-500 bg-gray-50 transition-all"
-              placeholder="Ketik pesan..."
+              className="flex-1 border rounded-full px-4 py-2 bg-gray-100 focus:ring-2 focus:ring-green-500 outline-none transition"
+              placeholder="Tulis pesan..."
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleSend()}
             />
             <button
               onClick={handleSend}
-              className="ml-2 bg-green-600 hover:bg-green-700 text-white p-2 rounded-full transition-all duration-200 hover:scale-110"
+              className="p-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition-all hover:scale-110"
             >
               <SendIcon fontSize="small" />
             </button>

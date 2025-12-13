@@ -6,6 +6,7 @@ import CiriBibitTidakLayak from "./pages/blog/CiriBibitTidakLayak";
 import CaraMenyemaiBibit from "./pages/blog/CaraMenyemaiBibit";
 import TentangKami from './pages/TentangKami';
 import Produk from './pages/Produk';
+import ProdukDetail from "./pages/ProdukDetail";
 
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         />
         <Route path="/tentang" element={<TentangKami />} />
         <Route path="/produk" element={<Produk />} />
+        <Route path="/produkDetail/:id" element={<ProdukDetail/>} />
       </Routes>
     </Router>
   );

@@ -57,52 +57,52 @@ export default function Produk() {
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto"
           >
             {products.map((item) => (
-              <a href={item.href ?? "#"} key={item.id} target="_blank" rel="noopener noreferrer">
+              <Link to={`/produkDetail/${item.id}`} key={item.id}>
+                <motion.div
+                  key={item.id}
+                  variants={{
+                    hidden: { opacity: 0, y: 30 },
+                    visible: { opacity: 1, y: 0 },
+                  }}
+                  transition={{ duration: 0.5 }}
+                  className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer block"
+                >
+                  {/* IMAGE */}
+                  <div>
+                    <img
+                      src={
+                        item.image ??
+                        "https://placehold.co/300x300?text=No+Image"
+                      }
+                      alt={item.title}
+                      className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    />
+                  </div>
 
-              <motion.div
-                key={item.id}
-                variants={{
-                  hidden: { opacity: 0, y: 30 },
-                  visible: { opacity: 1, y: 0 },
-                }}
-                transition={{ duration: 0.5 }}
-                className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer block"
-              >
-                {/* IMAGE */}
-                <div>
-                  <img
-                    src={item.image ?? "https://placehold.co/300x300?text=No+Image"}
-                    alt={item.title}
-                    className="w-full h-64 object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                </div>
-                
+                  {/* OVERLAY */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out"></div>
 
-                {/* OVERLAY */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out"></div>
+                  {/* TEXT */}
+                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-6 group-hover:translate-y-0 transition-all duration-500 ease-out">
+                    <h2 className="text-lg font-semibold text-white mb-1 drop-shadow-md">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-gray-300">
+                      Harga: Rp {item.price?.toLocaleString() ?? "-"}
+                    </p>
+                  </div>
 
-                {/* TEXT */}
-                <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-6 group-hover:translate-y-0 transition-all duration-500 ease-out">
-                  <h2 className="text-lg font-semibold text-white mb-1 drop-shadow-md">
-                    {item.title}
-                  </h2>
-                  <p className="text-sm text-gray-300">
-                    Harga: Rp {item.price?.toLocaleString() ?? "-"}
-                  </p>
-                </div>
-
-                {/* TAG OPTIONAL */}
-                {item.tag && (
-                  <span className="absolute top-4 left-4 bg-black/80 text-white text-xs px-3 py-1 rounded-full uppercase tracking-wide">
-                    {item.tag}
-                  </span>
-                )}
-              </motion.div>
-              </a>
+                  {/* TAG OPTIONAL */}
+                  {item.tag && (
+                    <span className="absolute top-4 left-4 bg-black/80 text-white text-xs px-3 py-1 rounded-full uppercase tracking-wide">
+                      {item.tag}
+                    </span>
+                  )}
+                </motion.div>
+              </Link>
             ))}
           </motion.div>
         )}
-
       </section>
 
       <ChatWindow />

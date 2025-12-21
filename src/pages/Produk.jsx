@@ -83,7 +83,7 @@ export default function Produk() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 ease-out"></div>
 
                   {/* TEXT */}
-                  <div className="absolute bottom-0 left-0 right-0 p-5 translate-y-6 group-hover:translate-y-0 transition-all duration-500 ease-out">
+                  <div className="mb-3 absolute bottom-0 left-0 right-0 p-5 translate-y-6 group-hover:translate-y-0 transition-all duration-500 ease-out">
                     <h2 className="text-lg font-semibold text-white mb-1 drop-shadow-md">
                       {item.title}
                     </h2>

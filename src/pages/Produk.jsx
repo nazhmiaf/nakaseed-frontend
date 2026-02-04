@@ -4,6 +4,7 @@ import axios from "axios";
 import Footer from "../components/Footer";
 import ChatWindow from "../components/ChatWindow";
 import { Link } from "react-router-dom";
+import { formatRupiah } from "../utils/formatRupiah";
 
 const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -88,7 +89,7 @@ export default function Produk() {
                       {item.title}
                     </h2>
                     <p className="text-sm text-gray-300">
-                      Harga: Rp {item.price?.toLocaleString() ?? "-"}
+                      Harga: {formatRupiah(item.price)}
                     </p>
                   </div>
 

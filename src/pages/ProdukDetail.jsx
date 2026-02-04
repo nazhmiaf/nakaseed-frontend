@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import axios from "axios";
 import Footer from "../components/Footer";
 import ChatWindow from "../components/ChatWindow";
+import {formatRupiah} from "../utils/formatRupiah";
 
 const ProdukDetail = () => {
   const { id } = useParams();
@@ -36,7 +37,7 @@ const ProdukDetail = () => {
             </h1>
 
             <p className="text-2xl md:text-3xl font-semibold text-green-700 mb-5">
-              Rp {product?.price}
+              {formatRupiah(product?.price)}
             </p>
 
             <div className="flex items-center gap-3 mb-6">
@@ -50,15 +51,15 @@ const ProdukDetail = () => {
           </div>
           <div className="flex flex-col gap-4 mt-8">
             <a
-              href='https://wa.me/6282119931207'
-              className="w-full text-center bg-green-600 text-white py-3 rounded-full text-lg font-semibold hover:bg-green-700 transition-all"
+              href='https://api.whatsapp.com/send/?phone=6288213815033'
+              className="w-full text-center bg-green-600 text-white duration-300 py-3 rounded-full text-lg font-semibold hover:bg-green-700 transition-all"
             >
               Info Kemitraan
             </a>
 
             <a
               href={product?.href}
-              className="w-full text-center border-2 border-green-600 text-green-600 py-3 rounded-full text-lg font-semibold hover:bg-green-600 hover:text-white transition-all"
+              className="w-full text-center border-2 border-green-600 text-green-600 py-3 cursor-pointer rounded-full text-lg font-semibold hover:bg-green-600 duration-300 hover:text-white transition-all"
             >
               Kunjungi Toko
             </a>

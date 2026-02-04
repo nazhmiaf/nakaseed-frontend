@@ -11,12 +11,12 @@ const Header = () => {
       <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         
         {/* Logo */}
-        <Link
-          to="/"
-          className="text-green-600 text-2xl font-extrabold tracking-tight"
+        <button
+          onClick={() => window.location.reload()}
+          className="text-green-600 text-2xl font-extrabold cursor-pointer tracking-tight"
         >
           nakaseed<span className="text-green-400">.</span>
-        </Link>
+        </button>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-6">
@@ -24,7 +24,7 @@ const Header = () => {
           <NavLink to="/tentang">Tentang Kami</NavLink>
           <NavLink to="/produk">Produk</NavLink>
           <a
-            href="https://api.whatsapp.com/send/?phone=6285321782858"
+            href="https://api.whatsapp.com/send/?phone=6288213815033"
             className="px-4 py-2 rounded-full bg-green-600 text-white hover:bg-green-700 transition"
           >
             Kemitraan

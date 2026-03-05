@@ -26,7 +26,7 @@
                 <h2 className="text-3xl font-bold text-slate-900">Siapa Kami?</h2>
                 <p className="text-slate-600 leading-relaxed">
                   Nakaseed adalah merek benih sayuran yang diproduksi dan dikemas oleh
-                  <strong> PT Adro Tetap Berjaya</strong>. Produk kami telah dipasarkan ke
+                  <strong> PT CV. Tiga Permata Agri Lestari</strong>. Produk kami telah dipasarkan ke
                   seluruh Indonesia untuk memenuhi kebutuhan benih nasional yang bermutu
                   dan berkualitas dengan harga terjangkau.
                 </p>
